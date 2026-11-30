@@ -741,6 +741,31 @@
       line-height: 1;
     }
     .po-clock.low { color: #ff3b30; }
+    .po-pausebtn {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .po-pausebtn:active { background: var(--border); }
+    #po-rush-paused {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: var(--bg);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 20px;
+    }
+    #po-rush-paused.on { display: flex; }
     .po-rush-answers {
       flex: 1;
       min-height: 0;
@@ -1124,6 +1149,7 @@
         <div class="po-grp" id="po-rush-group"></div>
       </div>
       <div class="po-clock" id="po-rush-clock">23</div>
+      <button class="po-pausebtn" id="po-rush-pausebtn" onclick="poRushPause()" aria-label="Pause" style="display:none">⏸</button>
     </div>
     <div class="po-txt" id="po-rush-q" style="width:100%;text-align:left;flex-shrink:0"></div>
     <div class="po-rush-answers" id="po-rush-answers"></div>
@@ -1144,6 +1170,13 @@
     <button class="btn btn-primary" onclick="showScreen('po-setup')" style="max-width:300px;">New Game</button>
     <button class="btn btn-ghost"   onclick="showScreen('home')" style="max-width:300px;">Home</button>
   </div>
+</div>
+
+<div id="po-rush-paused">
+  <div class="pause-title">⏸ Paused</div>
+  <div class="frenzy-card-desc" id="po-rush-paused-left"></div>
+  <button class="btn btn-green" onclick="poRushResume()" style="max-width:280px;width:100%;">Resume</button>
+  <button class="btn btn-ghost" onclick="poQuit()" style="max-width:280px;width:100%;">Quit</button>
 </div>
 
 <div id="po-xflash"></div>
@@ -2230,7 +2263,8 @@ function poWin(team) {
 
 function poQuit() {
   if (!confirm('Quit this game?')) return;
-  if (PO.rush) clearInterval(PO.rush.timer);
+  if (PO.rush) { clearInterval(PO.rush.timer); PO.rush.running = false; PO.rush.paused = false; }
+  poEl('po-rush-paused').classList.remove('on');
   poHush();
   showScreen('home');
 }
@@ -2251,7 +2285,8 @@ function poRushStart() {
   const qs = [];
   for (let i = 0; i < PO_RUSH_QS; i++) qs.push(poPick());
   poHush();
-  PO.rush = { qs, picks: [qs.map(() => null), qs.map(() => null)], player: 0, cur: 0, end: 0, timer: null, shown: 0, locked: false, edit: null };
+  PO.rush = { qs, picks: [qs.map(() => null), qs.map(() => null)], player: 0, cur: 0, end: 0, timer: null, shown: 0, locked: false, edit: null, running: false, paused: false, left: 0 };
+  poEl('po-rush-paused').classList.remove('on');
   showScreen('po-fast');
   poRushIntro();
 }
@@ -2280,6 +2315,7 @@ function poRushReady() {
   const RU = PO.rush;
   RU.cur = 0;
   RU.ready = true;
+  RU.running = false;
   clearInterval(RU.timer);
   const clock = poEl('po-rush-clock');
   clock.textContent = PO_RUSH_TIME[RU.player];
@@ -2294,6 +2330,14 @@ function poRushGo() {
   RU.ready = false;
   RU.end = Date.now() + PO_RUSH_TIME[RU.player] * 1000;
   poRushRenderQ();
+  poRushRun();
+}
+
+// Runs the clock until RU.end. Shared by the first start and by resuming.
+function poRushRun() {
+  const RU = PO.rush;
+  RU.running = true;
+  poRushPauseBtn();
   const clock = poEl('po-rush-clock');
   let lastSec = null;
   const tick = () => {
@@ -2312,6 +2356,40 @@ function poRushGo() {
   clearInterval(RU.timer);
   RU.timer = setInterval(tick, 100);
 }
+
+function poRushPauseBtn() {
+  const RU = PO.rush;
+  poEl('po-rush-pausebtn').style.display = RU && RU.running && !RU.paused && RU.edit === null ? '' : 'none';
+}
+
+// Host pause: freezes the clock (and hides the answers) until they resume.
+function poRushPause() {
+  const RU = PO.rush;
+  if (!RU || !RU.running || RU.paused) return;
+  RU.left = Math.max(0, RU.end - Date.now());
+  RU.paused = true;
+  RU.running = false;
+  clearInterval(RU.timer);
+  poHush();
+  poEl('po-rush-paused-left').textContent = Math.ceil(RU.left / 1000) + ' seconds left';
+  poEl('po-rush-paused').classList.add('on');
+  poRushPauseBtn();
+}
+
+function poRushResume() {
+  const RU = PO.rush;
+  if (!RU || !RU.paused) return;
+  RU.paused = false;
+  RU.end = Date.now() + RU.left;
+  poEl('po-rush-paused').classList.remove('on');
+  poRushRun();
+  requestWakeLock();
+}
+
+// Leaving the app mid-round (app switcher, lock screen, call) pauses the clock
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') poRushPause();
+});
 
 function poRushRenderQ() {
   const RU = PO.rush, p = RU.player, q = RU.qs[RU.cur];
@@ -2336,6 +2414,7 @@ function poRushRenderQ() {
     b.onclick = () => poRushAnswer(i);
     box.appendChild(b);
   });
+  poRushPauseBtn();
   const bar = poEl('po-rush-bar');
   bar.innerHTML = '';
   // Before the clock runs, the only action is starting it
@@ -2374,6 +2453,10 @@ function poRushAdvance() {
 function poRushStop(timeUp) {
   const RU = PO.rush;
   clearInterval(RU.timer);
+  RU.running = false;
+  RU.paused = false;
+  poEl('po-rush-paused').classList.remove('on');
+  poRushPauseBtn();
   if (timeUp) poBuzz(1.2); else poSfxRound();
   RU.picks[RU.player] = RU.picks[RU.player].map(x => x === null ? -1 : x);
   RU.shown = 0;
@@ -2883,6 +2966,44 @@ const POLL_EN = [
   ['people', 'Name a job where you start really early in the morning.', [['Baker', 40], ['Farmer', 20], ['Postman', 14], ['Nurse', 10], ['Bin collector', 10]]],
   ['married men', 'Name something you forget that gets you in trouble.', [['Our anniversary', 45], ['Her birthday', 25], ['Taking out the trash', 12], ['Picking up the kids', 8], ['Buying milk', 6]]],
   ['people', 'Name something you do before a job interview.', [['Dress up', 30], ['Practise answers', 25], ['Research the company', 18], ['Get nervous', 12], ['Shower', 8]]],
+  ['adults', 'Name something people do on a first date that they regret.', [['Talk about their ex', 30], ['Drink too much', 26], ['Order the most expensive thing', 12], ['Check their phone', 12], ['Overshare', 8], ['Kiss too soon', 6]]],
+  ['people', 'Name a place people have secretly hooked up.', [['Car', 28], ['Friend\'s house', 18], ['Bathroom at a party', 16], ['Office', 12], ['Beach', 10], ['Parents\' house', 6]]],
+  ['married people', 'Name something you pretend to be asleep to avoid.', [['Sex', 30], ['Getting up with the baby', 24], ['A hard conversation', 16], ['Doing the dishes', 10], ['Their snoring partner', 8]]],
+  ['people', 'Name something you would NOT want your boss to find on your phone.', [['Embarrassing photos', 28], ['Messages about the boss', 26], ['Dating apps', 16], ['Browsing history', 12], ['Job applications', 10], ['Nudes', 6]]],
+  ['adults', 'Name something people lie about on a dating profile.', [['Height', 34], ['Age', 20], ['Photos', 18], ['Job', 10], ['Hobbies', 8], ['Wanting kids', 4]]],
+  ['people', 'Name a reason you would end a relationship over text.', [['They cheated', 32], ['They ghosted you', 18], ['Too scared to do it in person', 18], ['Abusive behavior', 12], ['They were boring', 8]]],
+  ['people', 'Name something you do when you are hungover.', [['Order greasy food', 34], ['Lie in bed all day', 26], ['Drink water', 14], ['Swear never to drink again', 12], ['Take painkillers', 8], ['Throw up', 4]]],
+  ['adults', 'Name something that is a major red flag on a date.', [['Rude to the waiter', 32], ['Talks about their ex', 22], ['Always on their phone', 18], ['Only talks about themselves', 12], ['Late with no apology', 8]]],
+  ['people', 'Name a body part people secretly look at first.', [['Eyes', 28], ['Butt', 24], ['Smile', 14], ['Chest', 12], ['Hands', 8], ['Hair', 6]]],
+  ['married men', 'Name something your wife does that you would never tell her annoys you.', [['Takes forever to get ready', 30], ['Shops too much', 20], ['Nags', 16], ['Keeps the thermostat on freezing', 12], ['Steals the blanket', 10]]],
+  ['married women', 'Name something you secretly do when your husband is out.', [['Eat what he hates', 24], ['Have the whole bed', 20], ['Watch trashy TV', 20], ['Spend too much online', 14], ['Dance around naked', 10], ['Call a friend and gossip', 8]]],
+  ['people', 'Name something people sneak into the cinema.', [['Snacks', 40], ['Alcohol', 26], ['Candy', 14], ['Sandwiches', 8], ['A pet', 5]]],
+  ['people', 'Name a lie you tell to get out of a party.', [['I\'m sick', 32], ['I have to work', 24], ['Family emergency', 16], ['I have another event', 14], ['My babysitter cancelled', 6]]],
+  ['adults', 'Name something you do after a bad breakup.', [['Eat ice cream', 24], ['Cry', 20], ['Drink', 18], ['Cut your hair', 12], ['Stalk their social media', 12], ['Text them at 2am', 8]]],
+  ['people', 'Name something people google about their symptoms at 3am.', [['Cancer', 28], ['Headache', 22], ['Chest pain', 18], ['Rash', 12], ['Stomach pain', 10], ['Am I dying', 6]]],
+  ['people', 'Name something you do alone that you would be embarrassed to be caught doing.', [['Singing loudly', 32], ['Dancing', 22], ['Talking to myself', 18], ['Picking my nose', 12], ['Trying on clothes and posing', 8]]],
+  ['adults', 'Name something you do on vacation that you would never do at home.', [['Drink in the morning', 30], ['Eat dessert for breakfast', 20], ['Skinny dip', 16], ['Stay up all night', 14], ['Spend wildly', 12]]],
+  ['people', 'Name something people steal from hotels.', [['Towels', 36], ['Toiletries', 30], ['Bathrobe', 12], ['Hangers', 8], ['Pens', 6], ['Slippers', 4]]],
+  ['people', 'Name a bad habit you have that you cannot quit.', [['Biting nails', 24], ['Smoking', 22], ['Scrolling my phone', 22], ['Procrastinating', 14], ['Swearing', 8]]],
+  ['adults', 'Name something you do when your partner is mad at you.', [['Apologize', 28], ['Buy flowers', 20], ['Give them space', 18], ['Make dinner', 14], ['Stay quiet', 10], ['Sleep on the couch', 6]]],
+  ['people', 'Name a famous couple that you think will break up.', [['Kim and Kanye', 20], ['Any celebrity couple', 18], ['Brad and Angelina', 14], ['Jennifer Aniston', 10], ['Prince Harry and Meghan', 8]]],
+  ['people', 'Name something people do at a wedding that they should not.', [['Drink too much', 38], ['Cry louder than the bride', 14], ['Hit on a guest', 14], ['Wear white', 14], ['Give a terrible speech', 10], ['Fight with family', 6]]],
+  ['men', 'Name something guys lie about to impress other guys.', [['How much they earn', 28], ['Number of partners', 26], ['How fit they are', 16], ['Their job', 10], ['Their car', 8], ['Their size', 6]]],
+  ['women', 'Name something women lie about to impress other women.', [['Their age', 26], ['How much they spent', 20], ['Their weight', 18], ['Their relationship', 12], ['Their job', 8], ['Their diet', 6]]],
+  ['people', 'Name something you would do for a million dollars.', [['Quit my job', 22], ['Move abroad', 20], ['Eat a bug', 18], ['Shave my head', 12], ['Be on a reality show', 10], ['Kiss a stranger', 8]]],
+  ['people', 'Name a part of the body people get tattoos on that is a bad idea.', [['Face', 32], ['Neck', 20], ['Hands', 16], ['Lower back', 12], ['Buttocks', 8], ['Genitals', 4]]],
+  ['adults', 'Name something you do when you cannot sleep.', [['Scroll my phone', 36], ['Watch TV', 20], ['Eat a snack', 14], ['Read', 10], ['Think about my ex', 8], ['Drink warm milk', 4]]],
+  ['people', 'Name a lie people tell their parents.', [['I did my homework', 24], ['I was at a friend\'s house', 22], ['I did not drink', 18], ['I am fine', 14], ['I cleaned my room', 10], ['Nothing happened', 6]]],
+  ['people', 'Name something you do in the shower you would not admit.', [['Pee', 40], ['Sing', 24], ['Cry', 10], ['Talk to myself', 10], ['Rehearse arguments', 6]]],
+  ['adults', 'Name a type of person you would hate to be stuck in an elevator with.', [['An ex', 30], ['My boss', 22], ['A smelly person', 18], ['A chatterbox', 12], ['A clown', 6]]],
+  ['people', 'Name something you do at work when you should be working.', [['Check social media', 30], ['Gossip', 22], ['Get coffee', 16], ['Online shopping', 14], ['Nap in the bathroom', 6]]],
+  ['married people', 'Name a topic couples argue about the most.', [['Money', 38], ['Chores', 22], ['In-laws', 12], ['Kids', 10], ['Where to eat', 8], ['Phone use', 4]]],
+  ['adults', 'Name something you would never share with your partner.', [['Your search history', 30], ['Your phone passcode', 24], ['Your past', 14], ['Your salary', 12], ['Your toothbrush', 10], ['Your food', 4]]],
+  ['people', 'Name a food that makes you gassy.', [['Beans', 40], ['Broccoli', 14], ['Cabbage', 12], ['Dairy', 12], ['Onions', 8], ['Soda', 4]]],
+  ['people', 'Name something people do at a party after one too many drinks.', [['Dance on tables', 24], ['Sing karaoke', 22], ['Text their ex', 20], ['Cry', 12], ['Throw up', 10], ['Fall asleep', 6]]],
+  ['people', 'Name a celebrity everyone thinks is overrated.', [['Kardashians', 26], ['Justin Bieber', 18], ['Elon Musk', 14], ['Taylor Swift', 12], ['Paris Hilton', 8]]],
+  ['adults', 'Name something that kills the mood.', [['Phone ringing', 28], ['Kids walking in', 22], ['Bad breath', 16], ['Laughing at the wrong time', 12], ['Mentioning an ex', 10], ['Fart', 6]]],
+  ['people', 'Name a job that you secretly think is the easiest.', [['Influencer', 24], ['Politician', 20], ['Manager', 16], ['Security guard', 12], ['Actor', 8]]],
 ];
 
 const POLL_DE = [
@@ -2986,6 +3107,25 @@ const POLL_DE = [
   ['Eltern', 'Nenne etwas, das Kinder nie aufräumen.', [['Spielzeug', 40], ['Ihr Zimmer', 25], ['Klamotten', 18], ['Schuhe', 10], ['Geschirr', 5]]],
   ['Leute', 'Nenne etwas, das man an einem See macht.', [['Schwimmen', 40], ['Bootfahren', 20], ['Picknick', 15], ['Angeln', 12], ['Sonnenbaden', 8]]],
   ['Leute', 'Nenne etwas, das bei Glatteis passiert.', [['Ausrutschen', 35], ['Langsam gehen', 25], ['Streuen', 18], ['Zu Hause bleiben', 12], ['Auto stehen lassen', 6]]],
+  ['Erwachsene', 'Nenne etwas, das man beim ersten Date bereut.', [['Über den Ex reden', 30], ['Zu viel trinken', 26], ['Das teuerste Gericht bestellen', 12], ['Aufs Handy schauen', 12], ['Zu viel erzählen', 8], ['Zu früh küssen', 6]]],
+  ['Leute', 'Nenne einen Ort, an dem man heimlich Sex hatte.', [['Auto', 28], ['Bei Freunden', 18], ['Toilette auf einer Party', 16], ['Büro', 12], ['Strand', 10], ['Bei den Eltern', 6]]],
+  ['Verheiratete', 'Nenne etwas, wofür man sich schlafend stellt.', [['Sex', 30], ['Nachts das Baby holen', 24], ['Ein schwieriges Gespräch', 16], ['Abwasch', 10], ['Schnarchen des Partners', 8]]],
+  ['Leute', 'Nenne etwas, das dein Chef nicht auf deinem Handy finden sollte.', [['Peinliche Fotos', 28], ['Nachrichten über den Chef', 26], ['Dating-Apps', 16], ['Browserverlauf', 12], ['Bewerbungen', 10], ['Nacktbilder', 6]]],
+  ['Erwachsene', 'Nenne etwas, wobei man im Dating-Profil lügt.', [['Größe', 34], ['Alter', 20], ['Fotos', 18], ['Beruf', 10], ['Hobbys', 8], ['Kinderwunsch', 4]]],
+  ['Leute', 'Nenne etwas, das man mit einem Kater tut.', [['Fettiges Essen bestellen', 34], ['Den ganzen Tag im Bett liegen', 26], ['Wasser trinken', 14], ['Nie wieder trinken schwören', 12], ['Schmerztabletten nehmen', 8], ['Sich übergeben', 4]]],
+  ['Erwachsene', 'Nenne ein Warnsignal bei einem Date.', [['Unhöflich zum Kellner', 32], ['Redet über den Ex', 22], ['Ständig am Handy', 18], ['Redet nur über sich', 12], ['Kommt zu spät ohne Entschuldigung', 8]]],
+  ['Leute', 'Nenne etwas, das man heimlich ins Kino schmuggelt.', [['Snacks', 40], ['Alkohol', 26], ['Süßigkeiten', 14], ['Belegte Brote', 8], ['Ein Haustier', 5]]],
+  ['Leute', 'Nenne eine Ausrede, um einer Party zu entkommen.', [['Ich bin krank', 32], ['Ich muss arbeiten', 24], ['Familiennotfall', 16], ['Ich habe einen anderen Termin', 14], ['Der Babysitter hat abgesagt', 6]]],
+  ['Erwachsene', 'Nenne etwas, das man nach einer schlimmen Trennung tut.', [['Eis essen', 24], ['Weinen', 20], ['Trinken', 18], ['Neue Frisur', 12], ['Den Ex in Social Media stalken', 12], ['Nachts dem Ex schreiben', 8]]],
+  ['Leute', 'Nenne etwas, das man nachts um 3 zu Symptomen googelt.', [['Krebs', 28], ['Kopfschmerzen', 22], ['Brustschmerzen', 18], ['Ausschlag', 12], ['Bauchschmerzen', 10], ['Sterbe ich', 6]]],
+  ['Leute', 'Nenne etwas, das man im Urlaub tut, aber nie zu Hause.', [['Morgens trinken', 30], ['Dessert zum Frühstück', 20], ['Nacktbaden', 16], ['Die ganze Nacht aufbleiben', 14], ['Viel Geld ausgeben', 12]]],
+  ['Leute', 'Nenne etwas, das man aus Hotels mitgehen lässt.', [['Handtücher', 36], ['Pflegeprodukte', 30], ['Bademantel', 12], ['Kleiderbügel', 8], ['Stifte', 6], ['Hausschuhe', 4]]],
+  ['Verheiratete', 'Nenne ein Thema, über das Paare am meisten streiten.', [['Geld', 38], ['Haushalt', 22], ['Schwiegereltern', 12], ['Kinder', 10], ['Wo man essen geht', 8], ['Handynutzung', 4]]],
+  ['Erwachsene', 'Nenne etwas, das nie jemand mit dem Partner teilen würde.', [['Suchverlauf', 30], ['Handy-PIN', 24], ['Die Vergangenheit', 14], ['Gehalt', 12], ['Zahnbürste', 10], ['Essen', 4]]],
+  ['Leute', 'Nenne etwas, das auf einer Hochzeit nicht passieren sollte.', [['Zu viel trinken', 38], ['Lauter weinen als die Braut', 14], ['Gäste anbaggern', 14], ['Weiß tragen', 14], ['Eine schlechte Rede', 10], ['Streit mit der Familie', 6]]],
+  ['Leute', 'Nenne ein Lebensmittel, das Blähungen verursacht.', [['Bohnen', 40], ['Brokkoli', 14], ['Kohl', 12], ['Milchprodukte', 12], ['Zwiebeln', 8], ['Limonade', 4]]],
+  ['Leute', 'Nenne etwas, das man nach ein paar Drinks zu viel tut.', [['Auf Tischen tanzen', 24], ['Karaoke singen', 22], ['Dem Ex schreiben', 20], ['Weinen', 12], ['Sich übergeben', 10], ['Einschlafen', 6]]],
+  ['Erwachsene', 'Nenne etwas, das die Stimmung killt.', [['Klingelndes Handy', 28], ['Kinder platzen herein', 22], ['Mundgeruch', 16], ['Lachen zur falschen Zeit', 12], ['Den Ex erwähnen', 10], ['Pups', 6]]],
 ];
 </script>
 </body>
