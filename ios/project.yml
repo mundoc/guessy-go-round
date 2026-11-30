@@ -1,0 +1,34 @@
+# Xcode project definition. The .xcodeproj is generated from this file and
+# committed, so you don't need XcodeGen to build. If you change this file:
+#   brew install xcodegen && cd ios && xcodegen
+name: GuessyGoRound
+options:
+  bundleIdPrefix: com.edmundo
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""          # pick your team in Xcode once your Apple Developer account is approved
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+targets:
+  GuessyGoRound:
+    type: application
+    platform: iOS
+    sources:
+      - path: GuessyGoRound
+      # The game itself: the same index.html that Netlify serves, bundled into the app.
+      - path: ../index.html
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.edmundo.guessygoround
+        PRODUCT_NAME: GuessyGoRound
+        TARGETED_DEVICE_FAMILY: "1"   # iPhone only (iPad users can still run it)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: GuessyGoRound/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: YES

@@ -1309,7 +1309,7 @@ function pickFrenzyCard() {
   return cards[0];
 }
 
-const FORBIDDEN_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUV'.split('');  // no W, X, Y, Z
+const FORBIDDEN_LETTERS = 'ABCDEFGHIJKLMNOPRSTUV'.split('');  // no Q, W, X, Y, Z (too rare to matter)
 
 function beforeRound() {
   if (g.frenzy) {

@@ -1,0 +1,348 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0F65BD41076EF87E7055A516 /* BundleSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E867AB30BEAF3E72C1750D9 /* BundleSchemeHandler.swift */; };
+		1A8886489750124EA99C61FA /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D45D5DABAA9B74F4C87A60 /* Haptics.swift */; };
+		B7D34C87B102AA246A6A758D /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E3A8DB129FBF29A8BB5336 /* GameViewController.swift */; };
+		BD400C3CB66BC369AC3F0184 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDC07964EB9AC31993C2DBF6 /* Assets.xcassets */; };
+		C49E1C2B1DE4C378522A0B46 /* DebugHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F08750CEB6894B08D987B22 /* DebugHooks.swift */; };
+		D370C4FCC8AFFF31DE66D64D /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = C97526577AC3BA154134EECA /* index.html */; };
+		EA897B2F01DC308A95A1E1F9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81AFB2888005F7585ED4A82 /* AppDelegate.swift */; };
+		F2ECD3D5A921F4EF6F095787 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0BD4B3C1F9C2868908813F69 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0BD4B3C1F9C2868908813F69 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1F08750CEB6894B08D987B22 /* DebugHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugHooks.swift; sourceTree = "<group>"; };
+		22AD53E2F9E9E38D05BB6687 /* GuessyGoRound.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GuessyGoRound.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2E867AB30BEAF3E72C1750D9 /* BundleSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleSchemeHandler.swift; sourceTree = "<group>"; };
+		49E3A8DB129FBF29A8BB5336 /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
+		B20F8099FD3F6AE93F56E3FB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C81AFB2888005F7585ED4A82 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C97526577AC3BA154134EECA /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		D1D45D5DABAA9B74F4C87A60 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		DDC07964EB9AC31993C2DBF6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		198793CE5862FB8A94B1B52E = {
+			isa = PBXGroup;
+			children = (
+				A57020B71D0879A186F37500 /* GuessyGoRound */,
+				D87C1FE524BC658BDE93ED39 /* phone-passing-game-2 */,
+				B3B14A73B99848724E553489 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A57020B71D0879A186F37500 /* GuessyGoRound */ = {
+			isa = PBXGroup;
+			children = (
+				C81AFB2888005F7585ED4A82 /* AppDelegate.swift */,
+				DDC07964EB9AC31993C2DBF6 /* Assets.xcassets */,
+				2E867AB30BEAF3E72C1750D9 /* BundleSchemeHandler.swift */,
+				1F08750CEB6894B08D987B22 /* DebugHooks.swift */,
+				49E3A8DB129FBF29A8BB5336 /* GameViewController.swift */,
+				D1D45D5DABAA9B74F4C87A60 /* Haptics.swift */,
+				B20F8099FD3F6AE93F56E3FB /* Info.plist */,
+				0BD4B3C1F9C2868908813F69 /* PrivacyInfo.xcprivacy */,
+			);
+			path = GuessyGoRound;
+			sourceTree = "<group>";
+		};
+		B3B14A73B99848724E553489 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				22AD53E2F9E9E38D05BB6687 /* GuessyGoRound.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D87C1FE524BC658BDE93ED39 /* phone-passing-game-2 */ = {
+			isa = PBXGroup;
+			children = (
+				C97526577AC3BA154134EECA /* index.html */,
+			);
+			name = "phone-passing-game-2";
+			path = ..;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8AE328B1043AA1D223C87E95 /* GuessyGoRound */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B240197A3BDD8D3FA219319F /* Build configuration list for PBXNativeTarget "GuessyGoRound" */;
+			buildPhases = (
+				0A0BA2C4079D955D4EBECFCD /* Sources */,
+				BBCBFF525EF1C04F33F95555 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GuessyGoRound;
+			packageProductDependencies = (
+			);
+			productName = GuessyGoRound;
+			productReference = 22AD53E2F9E9E38D05BB6687 /* GuessyGoRound.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FF38BE4399FC2E0F9EC59CE7 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					8AE328B1043AA1D223C87E95 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8ACA7870CDF3D2DCB4D0474A /* Build configuration list for PBXProject "GuessyGoRound" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 198793CE5862FB8A94B1B52E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B3B14A73B99848724E553489 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8AE328B1043AA1D223C87E95 /* GuessyGoRound */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BBCBFF525EF1C04F33F95555 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD400C3CB66BC369AC3F0184 /* Assets.xcassets in Resources */,
+				F2ECD3D5A921F4EF6F095787 /* PrivacyInfo.xcprivacy in Resources */,
+				D370C4FCC8AFFF31DE66D64D /* index.html in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0A0BA2C4079D955D4EBECFCD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA897B2F01DC308A95A1E1F9 /* AppDelegate.swift in Sources */,
+				0F65BD41076EF87E7055A516 /* BundleSchemeHandler.swift in Sources */,
+				C49E1C2B1DE4C378522A0B46 /* DebugHooks.swift in Sources */,
+				B7D34C87B102AA246A6A758D /* GameViewController.swift in Sources */,
+				1A8886489750124EA99C61FA /* Haptics.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		660D3732C8D745683E24D037 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GuessyGoRound/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.edmundo.guessygoround;
+				PRODUCT_NAME = GuessyGoRound;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		78A5F88A7498B82F83236317 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = GuessyGoRound/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.edmundo.guessygoround;
+				PRODUCT_NAME = GuessyGoRound;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		9713DC239B91235B34E03F5B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E77B6E9D27F8B2F8FDE9A643 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8ACA7870CDF3D2DCB4D0474A /* Build configuration list for PBXProject "GuessyGoRound" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E77B6E9D27F8B2F8FDE9A643 /* Debug */,
+				9713DC239B91235B34E03F5B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B240197A3BDD8D3FA219319F /* Build configuration list for PBXNativeTarget "GuessyGoRound" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				660D3732C8D745683E24D037 /* Debug */,
+				78A5F88A7498B82F83236317 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FF38BE4399FC2E0F9EC59CE7 /* Project object */;
+}
